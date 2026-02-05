@@ -1,0 +1,237 @@
+/* Base Styles */
+body {
+    background-color: #e0e0e0;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Watch Case - Common */
+.watch-case {
+    background-color: #333;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: all 0.5s ease;
+}
+
+.watch-screen {
+    width: 250px;
+    height: 250px;
+    background-color: black;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+}
+
+/* Status Bar */
+.status-bar {
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+    box-sizing: border-box;
+    font-size: 12px;
+    z-index: 10;
+}
+
+.icon {
+    display: inline-block;
+}
+
+.sync-icon.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* =========================================
+   Fitbit Minimalist Mode
+   ========================================= */
+.fitbit-mode {
+    border-radius: 10px; /* Squarish */
+    font-family: 'Roboto', sans-serif;
+}
+
+.watch-case:has(.fitbit-mode) {
+    border-radius: 15px;
+}
+
+.fitbit-mode .time {
+    font-size: 4rem;
+    font-weight: 300;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.fitbit-mode .date {
+    font-size: 1.2rem;
+    color: #aaaaaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.fitbit-mode .stats-container {
+    display: flex;
+    gap: 20px;
+    width: 80%;
+    justify-content: space-around;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+.fitbit-mode .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #00ced1; /* Cyan accent */
+}
+
+.fitbit-mode .stat-item .icon {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   Pixel Wearable Mode (Material You)
+   ========================================= */
+.pixel-mode {
+    border-radius: 50%; /* Circular */
+    font-family: 'Google Sans', 'Roboto', sans-serif;
+    background: radial-gradient(circle at center, #2d3142 0%, #000000 100%);
+}
+
+.watch-case:has(.pixel-mode) {
+    border-radius: 50%;
+    padding: 15px; /* Slightly thicker bezel simulation */
+    background-color: #202124;
+}
+
+.pixel-mode .time {
+    font-size: 3.5rem;
+    font-weight: 500;
+    /* Material You Pastel Color */
+    color: #e2b3b3;
+    margin-bottom: 0;
+    text-shadow: 0 0 10px rgba(226, 179, 179, 0.3);
+}
+
+.pixel-mode .date {
+    font-size: 1rem;
+    color: #b0b0b0;
+    margin-bottom: 25px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+.pixel-mode .stats-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+    border-top: none;
+    padding-top: 0;
+}
+
+.pixel-mode .stat-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-size: 0; /* Hide text, show icon/tooltip */
+}
+
+/* Show icon inside the bubble */
+.pixel-mode .stat-item .icon {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Tooltip style for value on hover (simulation) or just overlay */
+.pixel-mode .stat-item span:not(.icon) {
+    font-size: 0.7rem;
+    position: absolute;
+    bottom: -20px;
+    color: #e2b3b3;
+    white-space: nowrap;
+    display: block; /* Make sure it's visible */
+}
+
+/* Animation for transition */
+.watch-screen {
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Notification Toast */
+.notification-toast {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(50, 50, 50, 0.9);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+.notification-toast.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: block !important; /* Override generic hidden for animation */
+}

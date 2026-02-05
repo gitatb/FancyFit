@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wearable UI</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <!-- Google Fonts for Pixel look -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- The Watch Device -->
+        <div class="watch-case">
+            <div class="watch-screen" id="watch-screen">
+                <!-- Notifications -->
+                <div id="notification-toast" class="notification-toast hidden">Synced!</div>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div id="sync-icon" class="icon sync-icon hidden">↻</div>
+                    <div id="battery-icon" class="icon">🔋</div>
+                </div>
+
+                <!-- Clock Face -->
+                <div class="clock-face">
+                    <div id="time-display" class="time">12:00</div>
+                    <div id="date-display" class="date">Mon, Jan 1</div>
+                </div>
+
+                <!-- Complications / Stats -->
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="icon">👣</span>
+                        <span id="steps-display">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="icon">❤️</span>
+                        <span id="hr-display">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls for Demo -->
+        <div class="controls">
+            <button id="btn-sync">Sync with Phone/Tablet</button>
+            <button id="btn-update-ui">Update UI (Fitbit -> Pixel)</button>
+        </div>
+    </div>
+
+    <script src="src/js/app.js"></script>
+</body>
+</html>
